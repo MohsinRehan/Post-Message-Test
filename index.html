@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>PostMessage Sender</title>
+  </head>
+  <body>
+    <h2>PostMessage Sender</h2>
+    <button onclick="sendToast()">Send Toast Message</button>
+    <button onclick="sendList()">Send Notification List</button>
+
+    <script>
+      function sendToast() {
+        window.parent.postMessage(
+          {
+            type: "notification_toast",
+            second: 8,
+            style: {
+              left: "90px",
+              bottom: "30px",
+              width: "300px",
+              height: "140px",
+            },
+          },
+          "*"
+        );
+        console.log("Toast message sent");
+      }
+
+      function sendList() {
+        window.parent.postMessage(
+          {
+            type: "notification_list",
+            count: 8,
+          },
+          "*"
+        );
+        console.log("Notification list message sent");
+      }
+    </script>
+  </body>
+</html>
